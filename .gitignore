@@ -1,2 +1,14 @@
 # deps
 node_modules/
+
+generated/prisma
+# prisma
+prisma/dev.db
+prisma/migrations/
+
+
+.env
+
+# logs
+logs/
+*.log

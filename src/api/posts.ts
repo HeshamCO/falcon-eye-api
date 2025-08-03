@@ -1,6 +1,8 @@
 import { Hono } from "hono";
+import { getPrisma } from "../plugins/prisma";
+import type { HonoApp } from "../types/HonoAppType";
 
-const app = new Hono();
+const app = new Hono<HonoApp>();
 
 const posts = [
   { id: 1, title: "Post One", description: "This is the first post." },
@@ -13,8 +15,9 @@ const sleep = (ms: number): Promise<void> => {
 };
 
 app.get("/", async (c) => {
-  // add delay
-  await sleep(2000);
+  const prisma = getPrisma(c.env.DATABASE_URL);
+  const allPosts = await prisma.post.findMany();
+  console.log({ allPosts });
 
   return c.json(posts);
 });
